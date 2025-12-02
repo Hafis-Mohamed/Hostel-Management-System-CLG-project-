@@ -1,0 +1,93 @@
+{% extends 'matrondash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance History - Room {{ room.room_no }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <header class="flex items-center justify-between mb-8">
+            <a href="{% url 'room_list_for_attendance' %}" class="text-green-600 hover:text-green-800 flex items-center transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Rooms
+            </a>
+            <h1 class="text-3xl font-bold text-center text-green-800">Attendance History</h1>
+            <div class="w-24"></div>
+        </header>
+        
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                <h2 class="text-2xl font-bold {% if room.gender == 'Male' %}text-blue-700{% else %}text-pink-700{% endif %}">
+                    Room {{ room.room_no }}
+                </h2>
+                <div class="flex items-center {% if room.gender == 'Male' %}bg-blue-100 text-blue-800{% else %}bg-pink-100 text-pink-800{% endif %} px-3 py-1 rounded-full text-sm font-medium">
+                    <span>{{ room.student_count }}/{{ room.max_capacity }}</span>
+                </div>
+            </div>
+            
+            {% if attendance_data %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Present</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Absent</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Percentage</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for data in attendance_data %}
+                        <tr class="hover:bg-gray-50 transition-colors duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                {{ data.record.date|date:"M d, Y" }}
+                                {% if data.record.date == today %}
+                                <span class="ml-2 px-2 py-0.5 text-xs bg-green-100 text-green-800 rounded-full">Today</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                <span class="text-green-600 font-medium">{{ data.present }}</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                <span class="text-red-600 font-medium">{{ data.absent }}</span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                {% if data.total > 0 %}
+                                <div class="w-24 bg-gray-200 rounded-full h-2.5 mb-1">
+                                    <div class="bg-green-600 h-2.5 rounded-full transition-all duration-300" 
+                                         style="width: {{ data.percentage }}%"></div>
+                                </div>
+                                <span class="text-sm font-medium">{{ data.percentage }}%</span>
+                                {% else %}
+                                <span class="text-gray-400">N/A</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                <a href="{% url 'attendance_detail' data.record.id %}" 
+                                   class="text-green-600 hover:text-green-900 transition-colors duration-200">
+                                    View Details
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 rounded">
+                <p class="text-sm">No attendance records found for this room.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
+
+{% endblock %}

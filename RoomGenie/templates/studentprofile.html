@@ -1,0 +1,61 @@
+{% extends "studentdash.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 mx-60">
+        <!-- Container for the Profile -->
+        <div class="w-full max-w-4xl bg-white rounded-lg shadow-lg p-8">
+
+
+            <!-- Profile Header -->
+            <div class="flex items-center justify-center mb-10 space-x-6">
+                <img src="{{ image.url }}" alt="Student Image" class="w-32 h-32 rounded-full shadow-lg">
+                <div>
+                    <h2 class="text-4xl font-semibold text-green-800">{{ name }}</h2>
+                    <p class="text-lg text-gray-600">Department: {{ department }}</p>
+                </div>
+            </div>
+
+            <!-- Profile Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                <!-- Student Info -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-semibold text-green-800 mb-6">Personal Information</h3>
+                    <p class="text-lg"><strong>Email:</strong> {{ email }}</p>
+                    <p class="text-lg"><strong>Phone Number:</strong> {{ phoneno }}</p>
+                    <p class="text-lg"><strong>Address:</strong> {{ address }}</p>
+                    <p class="text-lg"><strong>Date of Birth:</strong> {{ dob }}</p>
+                    <p class="text-lg"><strong>Age:</strong> {{ age }}</p>
+                    <p class="text-lg"><strong>Gender:</strong> {{ gender }}</p>
+                    <p class="text-lg"><strong>Blood Group:</strong> {{ bloodgroup }}</p>
+                </div>
+
+                <!-- Parent Info -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-semibold text-green-800 mb-6">Parent Information</h3>
+                    <p class="text-lg"><strong>Father's Name:</strong> {{ fname }}</p>
+                    <p class="text-lg"><strong>Mother's Name:</strong> {{ mname }}</p>
+                    <p class="text-lg"><strong>Parent's Contact No:</strong> {{ parentno }}</p>
+                </div>
+            </div>
+
+            <!-- Admission Info -->
+            <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                <h3 class="text-2xl font-semibold text-green-800 mb-6">Admission Information</h3>
+                <p class="text-lg"><strong>Admission No:</strong> {{ admissionno }}</p>
+                <p class="text-lg"><strong>Joining Date:</strong> {{ jdate }}</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+{% endblock %}

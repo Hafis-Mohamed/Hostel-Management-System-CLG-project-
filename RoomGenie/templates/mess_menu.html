@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url('{%static 'img/cover.jpg'%}'); 
+        }
+    </style> 
+</head>
+<body class="bg-gray-100 p-6 flex items-center justify-center min-h-screen relative">
+    <div class="absolute inset-0 bg-white opacity-50"></div>
+    <div class="relative max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md z-10 text-center">
+        <h1 class="text-2xl font-bold text-gray-700 mb-4">Mess Menu</h1>
+        <table class="w-full border-collapse border border-gray-300">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="border border-gray-300 px-4 py-2">Breakfast</th>
+                    <th class="border border-gray-300 px-4 py-2">Lunch</th>
+                    <th class="border border-gray-300 px-4 py-2">Snack</th>
+                    <th class="border border-gray-300 px-4 py-2">Dinner</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="bg-white">
+                    <td class="border border-gray-300 px-4 py-2">{% for item in mess_details %}{{ item.breakfast }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                    <td class="border border-gray-300 px-4 py-2">{% for item in mess_details %}{{ item.lunch }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                    <td class="border border-gray-300 px-4 py-2">{% for item in mess_details %}{{ item.snack }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                    <td class="border border-gray-300 px-4 py-2">{% for item in mess_details %}{{ item.dinner }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="mt-4 text-sm text-gray-600">*Menu items are subject to availability and will be shuffled accordingly.</p>
+    </div>
+</body>
+</html>

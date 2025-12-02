@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Rules & Regulations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'img/logo1.png' %}">    
+    <style>
+        body {
+            background-image: url('{%static 'img/cover.jpg'%}');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat; 
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-6 flex items-center justify-center min-h-screen relative">
+    <div class="absolute inset-0 bg-white opacity-40"></div>
+    <div class="relative max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md text-gray-800 z-10">
+        <h1 class="text-3xl font-bold text-center mb-4">Hostel Rules & Regulations</h1>
+        
+        <div class="space-y-4">
+            <h2 class="text-xl font-semibold">1. General Conduct</h2>
+            <ul class="list-disc pl-6">
+                <li>Students must maintain discipline and decorum within the hostel premises.</li>
+                <li>Ragging in any form is strictly prohibited.</li>
+                <li>Respect must be shown to hostel staff, wardens, and fellow students.</li>
+            </ul>
+
+            <h2 class="text-xl font-semibold">2. Attendance & Curfew</h2>
+            <ul class="list-disc pl-6">
+                <li>Curfew is at <strong>9:00 PM</strong>, and attendance will be taken every night.</li>
+                <li>Overnight stays outside the hostel require prior permission.</li>
+            </ul>
+
+            <h2 class="text-xl font-semibold">3. Visitors & Guests</h2>
+            <ul class="list-disc pl-6">
+                <li>Visitors are allowed only during designated visiting hours.</li>
+                <li>No male visitors are allowed in the girls' hostel and vice versa.</li>
+            </ul>
+
+            <h2 class="text-xl font-semibold">4. Room & Cleanliness</h2>
+            <ul class="list-disc pl-6">
+                <li>Rooms must be kept clean and tidy at all times.</li>
+                <li>Cooking inside rooms is strictly prohibited.</li>
+            </ul>
+
+            <h2 class="text-xl font-semibold">5. Mess & Food</h2>
+            <ul class="list-disc pl-6">
+                <li>Mess timings must be followed strictly:</li>
+                <ul class="list-disc pl-10">
+                    <li><strong>Breakfast:</strong> 7:30 AM - 9:00 AM</li>
+                    <li><strong>Lunch:</strong> 12:30 PM - 2:00 PM</li>
+                    <li><strong>Evening Snacks:</strong> 4:30 PM - 5:30 PM</li>
+                    <li><strong>Dinner:</strong> 7:30 PM - 9:00 PM</li>
+                </ul>
+                <li>Wastage of food should be avoided.</li>
+            </ul>
+
+            <h2 class="text-xl font-semibold">6. Prohibited Activities</h2>
+            <ul class="list-disc pl-6">
+                <li>Smoking, drinking alcohol, and drug use are strictly prohibited.</li>
+                <li>Playing loud music or causing disturbances after <strong>10:00 PM</strong> is not allowed.</li>
+            </ul>
+
+            <h2 class="text-xl font-semibold">7. Leave & Vacations</h2>
+            <ul class="list-disc pl-6">
+                <li>Students must inform the warden before leaving for vacations.</li>
+                <li>Rooms should be vacated properly during semester breaks.</li>
+            </ul>
+
+            <h2 class="text-xl font-semibold">8. Disciplinary Actions</h2>
+            <ul class="list-disc pl-6">
+                <li>Violating rules may result in fines, suspension, or expulsion.</li>
+                <li>The hostel authorities have the right to inspect rooms at any time.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

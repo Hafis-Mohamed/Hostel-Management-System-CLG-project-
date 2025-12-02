@@ -1,0 +1,122 @@
+{% extends 'studentdash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Application Status</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto py-8 px-4">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-green-600 py-4 px-6 flex justify-between items-center">
+                <h1 class="text-white text-xl font-bold">My Leave Applications</h1>
+            </div>
+            
+            <div class="p-6">
+                {% if status %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700 uppercase text-sm leading-normal">
+                                <th class="py-3 px-6 text-left">Start Date</th>
+                                <th class="py-3 px-6 text-left">End Date</th>
+                                <th class="py-3 px-6 text-center">Days</th>
+                                <th class="py-3 px-6 text-left">Reason</th>
+                                <th class="py-3 px-6 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-600 text-sm">
+                            {% for item in status %}
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="py-3 px-6 text-left">{{ item.start_date|date:"d M Y" }}</td>
+                                <td class="py-3 px-6 text-left">{{ item.end_date|date:"d M Y" }}</td>
+                                <td class="py-3 px-6 text-center">{{ item.no_days }}</td>
+                                <td class="py-3 px-6 text-left">
+                                    <div class="max-w-xs truncate" title="{{ item.reason }}">
+                                        {{ item.reason }}
+                                    </div>
+                                </td>
+                                <td class="py-3 px-6 text-center">
+                                    <span class="{% if item.status == 'Approved' %}bg-green-200 text-green-800{% elif item.status == 'Denied' %}bg-red-200 text-red-800{% else %}bg-yellow-200 text-yellow-800{% endif %} py-1 px-3 rounded-full text-xs">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="bg-blue-50 p-4 rounded">
+                    <p class="text-blue-800">You haven't submitted any leave applications yet.</p>
+                    <a href="/send_leave_application/" class="inline-block mt-2 text-blue-600 hover:text-blue-800 font-medium">
+                        Submit a leave application →
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Application Status Summary Cards -->
+        {% if status %}
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Pending Applications Card -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center">
+                    <div class="bg-yellow-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-yellow-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <h2 class="text-gray-700 font-semibold">Pending</h2>
+                        <p class="text-2xl font-bold text-gray-800">{{ status|dictsortreversed:"status"|dictsort:"status"|first|slice:"1:status"|length }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Approved Applications Card -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center">
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-green-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <h2 class="text-gray-700 font-semibold">Approved</h2>
+                        <p class="text-2xl font-bold text-gray-800">{{ status|dictsort:"status"|slice:"1:status"|length }}</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Denied Applications Card -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center">
+                    <div class="bg-red-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-red-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <h2 class="text-gray-700 font-semibold">Denied</h2>
+                        <p class="text-2xl font-bold text-gray-800">{{ status|slice:"1:status"|length }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- New Leave Application Button -->
+        <div class="mt-6 flex justify-center">
+            <a href="/send_leave_application/" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-6 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+                Submit New Leave Application
+            </a>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends 'matrondash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Leave Applications</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto py-8 px-4">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-green-600 py-4 px-6">
+                <h1 class="text-white text-xl font-bold">Student Leave Applications</h1>
+            </div>
+            
+            <div class="p-6">
+                {% if leave %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white">
+                        <thead>
+                            <tr class="bg-gray-100 text-gray-700 uppercase text-sm leading-normal">
+                                <th class="py-3 px-6 text-left">Student</th>
+                                <th class="py-3 px-6 text-left">Start Date</th>
+                                <th class="py-3 px-6 text-left">End Date</th>
+                                <th class="py-3 px-6 text-center">Days</th>
+                                <th class="py-3 px-6 text-left">Reason</th>
+                                <th class="py-3 px-6 text-center">Status</th>
+                                <th class="py-3 px-6 text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-600 text-sm">
+                            {% for item in leave %}
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="py-3 px-6 text-left">{{ item.student.sname }}</td>
+                                <td class="py-3 px-6 text-left">{{ item.start_date|date:"d M Y" }}</td>
+                                <td class="py-3 px-6 text-left">{{ item.end_date|date:"d M Y" }}</td>
+                                <td class="py-3 px-6 text-center">{{ item.no_days }}</td>
+                                <td class="py-3 px-6 text-left">
+                                    <div class="max-w-xs truncate" title="{{ item.reason }}">
+                                        {{ item.reason }}
+                                    </div>
+                                </td>
+                                <td class="py-3 px-6 text-center">
+                                    <span class="{% if item.status == 'Approved' %}bg-green-200 text-green-800{% elif item.status == 'Denied' %}bg-red-200 text-red-800{% else %}bg-yellow-200 text-yellow-800{% endif %} py-1 px-3 rounded-full text-xs">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                                <td class="py-3 px-6 text-center">
+                                    <button 
+                                        onclick="openStatusModal('{{ item.id }}')" 
+                                        class="bg-green-600 hover:bg-green-700 text-white py-1 px-3 rounded text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        Update Status
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="bg-blue-50 p-4 rounded">
+                    <p class="text-blue-800">No leave applications found.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Update Modal -->
+    <div id="statusModal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-lg max-w-md w-full">
+            <div class="bg-green-600 py-3 px-4 flex justify-between items-center">
+                <h3 class="text-white font-bold">Update Leave Status</h3>
+                <button onclick="closeModal()" class="text-white hover:text-gray-200">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+            <form id="statusForm" method="POST" action="/update_leave_status/" class="p-6">
+                {% csrf_token %}
+                <input type="hidden" id="leave_id" name="leave_id">
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">Update Status</label>
+                    <select name="status" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Denied">Denied</option>
+                    </select>
+                </div>
+                
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="closeModal()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+                        Update
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openStatusModal(leaveId) {
+            document.getElementById('leave_id').value = leaveId;
+            document.getElementById('statusModal').classList.remove('hidden');
+        }
+        
+        function closeModal() {
+            document.getElementById('statusModal').classList.add('hidden');
+        }
+        
+        // Close modal when clicking outside of it
+        document.getElementById('statusModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

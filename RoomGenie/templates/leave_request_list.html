@@ -1,0 +1,38 @@
+{% extends 'admindash.html' %}
+{% block content %}
+
+<div class="container mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4 text-green-800">Leave Requests</h1>
+    <div class="overflow-x-auto">
+        <table class="min-w-full bg-white border border-gray-300 shadow-md rounded-lg">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="py-2 px-4 border-b text-left">Student</th>
+                    <th class="py-2 px-4 border-b text-left">Start Date</th>
+                    <th class="py-2 px-4 border-b text-left">End Date</th>
+                    <th class="py-2 px-4 border-b text-left">No. of Days</th>
+                    <th class="py-2 px-4 border-b text-left">Status</th>
+                    <th class="py-2 px-4 border-b text-left">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leave_requests %}
+                <tr class="hover:bg-gray-50">
+                    <td class="py-2 px-4 border-b">{{ leave.student.sname }}</td>
+                    <td class="py-2 px-4 border-b">{{ leave.start_date }}</td>
+                    <td class="py-2 px-4 border-b">{{ leave.end_date }}</td>
+                    <td class="py-2 px-4 border-b">{{ leave.no_days }}</td>
+                    <td class="py-2 px-4 border-b">{{ leave.status }}</td>
+                    <td class="py-2 px-4 border-b">
+                        <a href="{% url 'leave_request_detail' leave.id %}" 
+                           class="text-blue-600 hover:text-blue-800 font-medium">
+                           View Details
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

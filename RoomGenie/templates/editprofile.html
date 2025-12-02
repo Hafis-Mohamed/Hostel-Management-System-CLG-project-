@@ -1,0 +1,205 @@
+{% extends "admindash.html" %}
+
+{% block content %}
+<div class="bg-white bg-opacity-90 p-8 rounded-xl shadow-lg w-full min-h-screen">
+    <h2 class="text-3xl font-semibold text-center mb-6">Student Edit Profile</h2>
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+        
+        <!-- Student Name and Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="sname" class="block text-gray-700">Student Name:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="sname" pattern="[a-z A-Z]+$" title="Username must contain only letters" name="sname" value="{{std.sname}}" required>
+            </div>
+            <div>
+                <label for="email" class="block text-gray-700">Email:</label>
+                <input type="email" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" name="email" value="{{std.email}}" required>
+            </div>
+        </div>
+
+        <!-- Phone Number and Upload Image -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="phno" class="block text-gray-700">Phone Number:</label>
+                <input type="tel" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="phno" pattern="[0-9]+{10}" title="Phoneno must contain only digits" name="phno" value="{{std.phno}}" maxlength="10" required>
+                <small class="text-gray-500">Max length: 10 digits</small>
+            </div>
+            <div>
+                <label for="img" class="block text-gray-700">Upload Image:</label>
+                <input type="file" class="block w-full text-sm text-gray-500" id="img" name="img" value="{{std.img}}">
+            </div>
+        </div>
+
+        <!-- Address and Student ID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+                <label for="address" class="block text-gray-700">Address:</label>
+                <textarea class="form-textarea mt-2 block w-full p-3 border border-gray-300 rounded-md" id="address" name="adrs"  rows="3"  required>{{ std.adrs }}</textarea>
+            </div>
+            <div>
+                <label for="stid" class="block text-gray-700">Student ID:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="stid" name="stid" value="{{std.stid}}" required>
+            </div>
+        </div>
+
+        <!-- Password and Date of Birth -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="paswrd" class="block text-gray-700">Password:</label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" 
+                        id="paswrd" 
+                        name="paswrd" 
+                        value="{{std.paswrd}}" 
+                        pattern="^(?=.*[a-z])(?=.*[A-Z]).{8}$" 
+                        title="Password must be 8 characters long, include at least one uppercase letter and one lowercase letter." 
+                        required
+                    >
+                    <button 
+                        type="button" 
+                        onclick="togglePasswordVisibility()" 
+                        class="absolute inset-y-0 right-3 flex items-center text-gray-500"
+                    >
+                        <svg 
+                            id="eye-icon" 
+                            xmlns="http://www.w3.org/2000/svg" 
+                            class="h-5 w-5" 
+                            viewBox="0 0 24 24" 
+                            fill="none" 
+                            stroke="currentColor" 
+                            stroke-width="2" 
+                            stroke-linecap="round" 
+                            stroke-linejoin="round"
+                        >
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <small class="text-gray-500">Must contain at least one uppercase letter, one lowercase letter, and be 8 characters long.</small>
+            </div>
+            
+            <div>
+                <label for="dob" class="block text-gray-700">Date of Birth:</label>
+                <input type="date" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="dob" name="dob" value="{{std.dob|date:'Y-m-d'}}">
+            </div>
+        </div>
+
+        <!-- Age and Father's Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="age" class="block text-gray-700">Age:</label>
+                <input type="number" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="age" name="age" value="{{std.age}}">
+            </div>
+            <div>
+                <label for="fname" class="block text-gray-700">Father's Name:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="fname" name="fname" value="{{std.fname}}" required>
+            </div>
+        </div>
+
+        <!-- Mother's Name and Admission Number -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="mname" class="block text-gray-700">Mother's Name:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="mname" name="mname" value="{{std.mname}}" required>
+            </div>
+            <div>
+                <label for="admno" class="block text-gray-700">Admission Number:</label>
+                <input type="number" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="admno" name="admno" value="{{std.admno}}">
+            </div>
+        </div>
+
+        <!-- Date of Joining and Department -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="jdate" class="block text-gray-700">Date of Joining:</label>
+                <input type="date" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="jdate" name="jdate" value="{{ std.jdate|date:'Y-m-d' }}">
+            </div>
+            <div>
+                <label for="dpt" class="block text-gray-700">Department:</label>
+                <select class="form-select mt-2 block w-full p-3 border border-gray-300 rounded-md" id="dpt" name="dpt" value="{{std.dpt}}" required>
+                    <option value="Computer Application">Computer Application</option>
+                    <option value="Botany">Botany</option>
+                    <option value="Arabic">Arabic</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Aquaculture">Aquaculture</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="History">History</option>
+                    <option value="Biochemistry">Biochemistry</option>
+                    <option value="Physical Education">Physical Education</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Political Science">Political Science</option>
+                    <option value="Statistics">Statistics</option>
+                    <option value="Zoology">Zoology</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Journalism and Mass communication">Journalism and Mass communication</option>
+                    <option value="Psychology">Psychology</option>
+                    <option value="Digital film Production">Digital Film Production</option>
+                    <option value="Logistics Management">Logistics Management</option>
+                    <option value="Tourism and Hospitality Management">Tourism and Hospitality Management</option>
+                    <option value="Commerce and Management Studies">Commerce and Management Studies</option>
+                    <option value="Fish Processing Technology">Fish Processing Technology</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Blood Group and Gender -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="bloodgrp" class="block text-gray-700">Blood Group:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="bloodgrp" name="bloodgrp" value="{{std.bloodgrp}}">
+            </div>
+            <div>
+                <label for="gender" class="block text-gray-700">Gender:</label>
+                <select class="form-select mt-2 block w-full p-3 border border-gray-300 rounded-md" id="gender" name="gender" value="{{std.gender}}" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Parent's Phone Number -->
+        <div>
+            <label for="parentno" class="block text-gray-700">Parent's Phone Number:</label>
+            <input type="tel" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="parentno" name="parentno" value="{{std.parentno}}" maxlength="10">
+            <small class="text-gray-500">Max length: 10 digits</small>
+        </div>
+
+        <button type="submit" class="w-full bg-green-800 text-white p-3 rounded-lg hover:bg-green-800 focus:outline-none mt-6">Submit</button>
+    </form>
+    <script>
+        function togglePasswordVisibility() {
+            const passwordField = document.getElementById('paswrd');
+            const eyeIcon = document.getElementById('eye-icon');
+    
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                eyeIcon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                `;
+            } else {
+                passwordField.type = 'password';
+                eyeIcon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                `;
+            }
+        }
+    </script>
+    
+</div>
+<script>
+    function redirectToEditParentPage() {
+    window.location.href = "/editparent/";
+}
+</script>
+{% endblock %}

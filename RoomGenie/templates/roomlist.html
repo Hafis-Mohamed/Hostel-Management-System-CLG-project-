@@ -1,0 +1,68 @@
+{% extends "matrondash.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gray-100">
+
+  <!-- Main container -->
+  <div class="max-w-4xl mx-auto mt-8 bg-white p-8 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-semibold text-center text-gray-800 mb-6">Room List</h2>
+
+    <table class="min-w-full bg-white border border-gray-300 rounded-lg shadow-md">
+      <thead>
+        <tr class="bg-gray-200">
+          <th class="py-3 px-4 text-left text-lg font-semibold text-gray-700">Room No</th>
+         <th class="py-3 px-4 text-left text-lg font-semibold text-gray-700">Gender</th>
+          <th class="py-3 px-4 text-left text-lg font-semibold text-gray-700">Status</th>
+          <th class="py-3 px-4 text-left text-lg font-semibold text-gray-700">Student Count</th>
+          <th class="py-3 px-4 text-left text-lg font-semibold text-gray-700">Fee</th>
+          <th class="py-3 px-4 text-left text-lg font-semibold text-gray-700">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for room in r %}
+        <tr class="border-t">
+          <td class="py-3 px-4 text-gray-600">{{ room.roomno }}</td>
+          <td class="py-3 px-4 text-gray-600">{{ room.gender }}</td>
+          <td class="py-3 px-4 text-gray-600">
+            {% if room.status %}
+            <span class="bg-green-500 text-white px-2 py-1 rounded-full text-xs">Occupied</span>
+            {% else %}
+            <span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs">Vacant</span>
+            {% endif %}
+          </td>
+          <td class="py-3 px-4 text-gray-600 text-center">{{ room.stcount }}</td>
+          <td class="py-3 px-4 text-gray-600">${{ room.fee }}</td>
+          <td class="py-3 px-4 text-gray-600">
+            <!-- Allocate Button -->
+            <a href="/allocate/" class="text-white bg-blue-500 hover:bg-blue-700 px-3 py-1 rounded-md text-sm">Allocate</a>
+            <!-- Delete Button -->
+            <form action="{% url 'deleteroom' room.id %}" method="POST" class="inline-block ml-2">
+              {% csrf_token %}
+              <button type="submit" class="text-white bg-red-500 hover:bg-red-700 px-3 py-1 rounded-md text-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center py-3 px-4 text-gray-600">No rooms available</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <!-- Add Room Button -->
+    <div class="mt-6 text-center">
+      <a href="/roomadding/" class="bg-green-700 hover:bg-green-800 text-white px-6 py-3 rounded-md text-lg">Add New Room</a>
+    </div>
+  </div>
+
+</body>
+</html>
+{% endblock %}

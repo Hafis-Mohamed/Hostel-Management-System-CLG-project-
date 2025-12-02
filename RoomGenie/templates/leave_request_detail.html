@@ -1,0 +1,28 @@
+{% extends 'admindash.html' %}
+{% block content %}
+<div class="container mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Leave Request Details</h1>
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <p><strong>Student:</strong> {{ leave_request.student.sname }}</p>
+        <p><strong>Start Date:</strong> {{ leave_request.start_date }}</p>
+        <p><strong>End Date:</strong> {{ leave_request.end_date }}</p>
+        <p><strong>Number of Days:</strong> {{ leave_request.no_days }}</p>
+        <p><strong>Reason:</strong> {{ leave_request.reason }}</p>
+        <p>
+            <strong>Status:</strong>
+            <span class="
+                {% if leave_request.status == 'Pending' %}text-yellow-500
+                {% elif leave_request.status == 'Approved' %}text-green-500
+                {% elif leave_request.status == 'Denied' %}text-red-500
+                {% endif %}
+            ">
+                {{ leave_request.status }}
+            </span>
+        </p>
+        <a href="{% url 'leave_request_list' %}" 
+           class="mt-4 inline-block bg-green-600 hover:bg-green-800 text-white font-bold py-2 px-4 rounded">
+            Back to List
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "matrondash.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Mess Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md mt-10">
+        <h1 class="text-3xl font-semibold text-center text-gray-800 mb-6">Edit Mess Details</h1>
+        
+        <!-- Display success message -->
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="bg-green-200 text-green-800 p-3 rounded-md">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <!-- Form to edit the mess details -->
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-4">
+                <label for="weekday" class="block text-sm font-medium text-gray-600">Weekday</label>
+                <select name="weekday" id="weekday" class="mt-2 p-2 w-full border border-gray-300 rounded-md" required>
+                    <option value="{{ mess_item.weekday }}" selected>{{ mess_item.weekday }}</option>
+                    {% for weekday, weekday_name in mess_item.WEEKDAYS %}
+                        <option value="{{ weekday }}" disabled>{{ weekday_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="breakfast" class="block text-sm font-medium text-gray-600">Breakfast</label>
+                <select name="breakfast" id="breakfast" class="mt-2 p-2 w-full border border-gray-300 rounded-md" required>
+                    <option value="{{ mess_item.breakfast }}" selected>{{ mess_item.breakfast }}</option>
+                    {% for breakfast_value, breakfast_name in mess_item.BREAKFAST_CHOICES %}
+                        <option value="{{ breakfast_value }}">{{ breakfast_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="lunch" class="block text-sm font-medium text-gray-600" >Lunch</label>
+                <select name="lunch" id="lunch" class="mt-2 p-2 w-full border border-gray-300 rounded-md" required>
+                    <option value="{{ mess_item.lunch }}" selected>{{ mess_item.lunch }}</option>
+                    {% for lunch_value, lunch_name in mess_item.LUNCH_CHOICES %}
+                        <option value="{{ lunch_value }}">{{ lunch_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="snack" class="block text-sm font-medium text-gray-600">Snack</label>
+                <select name="snack" id="snack" class="mt-2 p-2 w-full border border-gray-300 rounded-md" required>
+                    <option value="{{ mess_item.snack }}" selected>{{ mess_item.snack }}</option>
+                    {% for snack_value, snack_name in mess_item.SNACK_CHOICES %}
+                        <option value="{{ snack_value }}">{{ snack_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="dinner" class="block text-sm font-medium text-gray-600">Dinner</label>
+                <select name="dinner" id="dinner" class="mt-2 p-2 w-full border border-gray-300 rounded-md" required>
+                    <option value="{{ mess_item.dinner }}" selected>{{ mess_item.dinner }}</option>
+                    {% for dinner_value, dinner_name in mess_item.DINNER_CHOICES %}
+                        <option value="{{ dinner_value }}">{{ dinner_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="flex justify-center">
+                <button type="submit" class="px-6 py-2 bg-green-800 text-white font-medium rounded-md hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-800">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
+{% endblock %}

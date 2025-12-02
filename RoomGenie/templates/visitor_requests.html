@@ -1,0 +1,44 @@
+{% extends 'admindash.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto mt-10 p-6 bg-gray-50 shadow-md rounded-md">
+    <h2 class="text-2xl font-bold mb-4 text-green-700">Visitor Requests</h2>
+
+    {% if requests %}
+        <div class="overflow-x-auto">
+            <table class="min-w-full bg-white border border-gray-300">
+                <thead>
+                    <tr class="bg-gray-200 text-gray-700">
+                        <th class="py-2 px-4 border">Parent Name</th>
+                        <th class="py-2 px-4 border">Date</th>
+                        <th class="py-2 px-4 border">Relation</th>
+                        <th class="py-2 px-4 border">Message</th>
+                        <th class="py-2 px-4 border">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for request in requests %}
+                    <tr class="hover:bg-gray-100">
+                        <td class="py-2 px-4 border">{{ request.parent.pname }}</td>
+                        <td class="py-2 px-4 border">{{ request.date|date:"d M Y, h:i A" }}</td>
+                        <td class="py-2 px-4 border">{{ request.relation }}</td>
+                        <td class="py-2 px-4 border">{{ request.message }}</td>
+                        <td class="py-2 px-4 border">
+                            {% if request.status == 'Accept' %}
+                                <span class="text-green-600 font-medium">{{ request.status }}</span>
+                            {% elif request.status == 'Pending' %}
+                                <span class="text-yellow-600 font-medium">{{ request.status }}</span>
+                            {% else %}
+                                <span class="text-red-600 font-medium">{{ request.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-gray-500 mt-4">No visitor requests found.</p>
+    {% endif %}
+</div>
+{% endblock %}

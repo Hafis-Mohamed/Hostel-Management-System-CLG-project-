@@ -1,0 +1,100 @@
+{% extends "matrondash.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent list</title>
+    <script>
+        function redirectToAddParentPage() {
+            // Redirect to the "Add student" page
+            window.location.href = "/parentregister/";
+        }
+
+        // Search functionality
+        function searchParents() {
+            const searchInput = document.getElementById('parentSearch').value.toLowerCase();
+            const table = document.getElementById('parentTable');
+            const rows = table.getElementsByTagName('tr');
+
+            // Loop through all table rows (skip header row)
+            for (let i = 1; i < rows.length; i++) {
+                const parentId = rows[i].getElementsByTagName('td')[0].textContent.toLowerCase();
+                const parentName = rows[i].getElementsByTagName('td')[1].textContent.toLowerCase();
+                const studentName = rows[i].getElementsByTagName('td')[2].textContent.toLowerCase();
+                const phoneNumber = rows[i].getElementsByTagName('td')[3].textContent.toLowerCase();
+                
+                // Check if any of the columns match the search query
+                if (parentId.includes(searchInput) || 
+                    parentName.includes(searchInput) || 
+                    studentName.includes(searchInput) || 
+                    phoneNumber.includes(searchInput)) {
+                    rows[i].style.display = '';
+                } else {
+                    rows[i].style.display = 'none';
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    
+<div class="flex-1 p-6">
+    <!-- Header -->
+    <header class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-semibold text-green-800">Parent List</h1>
+        
+    </header>
+
+    <!-- Search Bar -->
+    <div class="mb-6">
+        <div class="flex items-center bg-white rounded-lg shadow p-2 max-w-md">
+            <input 
+                type="text" 
+                id="parentSearch" 
+                placeholder="Search parents by name, student, ID or phone..." 
+                class="w-full px-4 py-2 outline-none"
+                onkeyup="searchParents()"
+            >
+            <button class="bg-green-600 text-white p-2 rounded-lg ml-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Parent List Table -->
+    <div class="bg-white p-6 rounded-lg shadow-lg">
+        <h3 class="text-xl font-semibold mb-4 text-green-800">Parent Details</h3>
+        <table id="parentTable" class="min-w-full table-auto">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="py-3 px-4 text-left">Parent ID</th>
+                    <th class="py-3 px-4 text-left">Parent Name</th>
+                    <th class="py-3 px-4 text-left">Student Name</th>
+                    <th class="py-3 px-4 text-left">Phone Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for parent in std %}
+                    <tr class="bg-white hover:bg-gray-50">
+                        <td class="py-3 px-4">{{ parent.pid }}</td>
+                        <td class="py-3 px-4">{{ parent.pname }}</td>
+                        <td class="py-3 px-4">{{ parent.svname.sname }}</td>
+                        <td class="py-3 px-4">{{ parent.phno }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+<script>
+    function redirectToAddStudentPage() {
+        window.location.href = "/studentregister/";
+    }
+</script>
+</html>
+{% endblock %}

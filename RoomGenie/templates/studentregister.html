@@ -1,0 +1,186 @@
+{% extends "admindash.html" %}
+
+{% block content %}
+<div class="bg-white bg-opacity-90 p-8 rounded-xl shadow-lg w-full min-h-screen">
+    <h2 class="text-3xl font-semibold text-center mb-6 text-green-800">Student Registration</h2>
+    <form method="POST" enctype="multipart/form-data" class="space-y-6">
+        {% csrf_token %}
+        
+        <!-- Student Name and Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="sname" class="block text-gray-700">Student Name:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="sname" pattern="[a-z A-Z]+$" title="Username must contain only letters" name="sname" required>
+            </div>
+            <div>
+                <label for="email" class="block text-gray-700">Email:</label>
+                <input type="email" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="email" pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" name="email" required>
+            </div>
+        </div>
+
+        <!-- Phone Number and Upload Image -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="phno" class="block text-gray-700">Phone Number:</label>
+                <input type="tel" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="phno" pattern="[0-9]+{10}" title="Phoneno must contain only digits" name="phno" maxlength="10" required>
+                <small class="text-gray-500">Max length: 10 digits</small>
+            </div>
+            <div>
+                <label for="img" class="block text-gray-700">Upload Image:</label>
+                <input type="file" class="block w-full text-sm text-gray-500" id="img" name="img">
+            </div>
+        </div>
+
+        <!-- Address and Student ID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+                <label for="address" class="block text-gray-700">Address:</label>
+                <textarea class="form-textarea mt-2 block w-full p-3 border border-gray-300 rounded-md" id="address" name="adrs" rows="3" required></textarea>
+            </div>
+            <div>
+                <label for="stid" class="block text-gray-700">Student ID:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="stid" name="stid" required>
+            </div>
+        </div>
+
+        <!-- Password and Date of Birth -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="paswrd" class="block text-gray-700">Password:</label>
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" 
+                            id="paswrd" 
+                            name="paswrd" 
+                            pattern="^(?=.*[a-z])(?=.*[A-Z]).{8}$" 
+                            title="Password must be 8 characters long, include at least one uppercase letter and one lowercase letter." 
+                            required>
+                        <span 
+                            class="absolute inset-y-0 right-3 flex items-center cursor-pointer"
+                            onclick="togglePasswordVisibility()">
+                            <svg id="toggleIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-6 w-6 text-gray-500">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12c0-1.657-1.343-3-3-3s-3 1.343-3 3 1.343 3 3 3 3-1.343 3-3z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.373 5 12 5c4.627 0 8.268 2.943 9.542 7-1.274 4.057-4.915 7-9.542 7-4.627 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <small class="text-gray-500">Must contain at least one uppercase letter, one lowercase letter, and be 8 characters long.</small>
+                </div>
+            </div>
+                     
+            <div>
+                <label for="dob" class="block text-gray-700">Date of Birth:</label>
+                <input type="date" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="dob" name="dob">
+            </div>
+        </div>
+
+        <!-- Age and Father's Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="age" class="block text-gray-700">Age:</label>
+                <input type="number" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="age" name="age">
+            </div>
+            <div>
+                <label for="fname" class="block text-gray-700">Father's Name:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="fname" name="fname" required>
+            </div>
+        </div>
+
+        <!-- Mother's Name and Admission Number -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="mname" class="block text-gray-700">Mother's Name:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="mname" name="mname" required>
+            </div>
+            <div>
+                <label for="admno" class="block text-gray-700">Admission Number:</label>
+                <input type="number" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="admno" name="admno">
+            </div>
+        </div>
+
+        <!-- Date of Joining and Department -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="jdate" class="block text-gray-700">Date of Joining:</label>
+                <input type="date" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="jdate" name="jdate">
+            </div>
+            <div>
+                <label for="dpt" class="block text-gray-700">Department:</label>
+                <select class="form-select mt-2 block w-full p-3 border border-gray-300 rounded-md" id="dpt" name="dpt" required>
+                    <option value="Computer Application">Computer Application</option>
+                    <option value="Botany">Botany</option>
+                    <option value="Arabic">Arabic</option>
+                    <option value="Economics">Economics</option>
+                    <option value="Aquaculture">Aquaculture</option>
+                    <option value="Malayalam">Malayalam</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="History">History</option>
+                    <option value="Biochemistry">Biochemistry</option>
+                    <option value="Physical Education">Physical Education</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Political Science">Political Science</option>
+                    <option value="Statistics">Statistics</option>
+                    <option value="Zoology">Zoology</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Journalism and Mass communication">Journalism and Mass communication</option>
+                    <option value="Psychology">Psychology</option>
+                    <option value="Digital film Production">Digital Film Production</option>
+                    <option value="Logistics Management">Logistics Management</option>
+                    <option value="Tourism and Hospitality Management">Tourism and Hospitality Management</option>
+                    <option value="Commerce and Management Studies">Commerce and Management Studies</option>
+                    <option value="Fish Processing Technology">Fish Processing Technology</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Blood Group and Gender -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="bloodgrp" class="block text-gray-700">Blood Group:</label>
+                <input type="text" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="bloodgrp" name="bloodgrp">
+            </div>
+            <div>
+                <label for="gender" class="block text-gray-700">Gender:</label>
+                <select class="form-select mt-2 block w-full p-3 border border-gray-300 rounded-md" id="gender" name="gender" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Parent's Phone Number -->
+        <div>
+            <label for="parentno" class="block text-gray-700">Parent's Phone Number:</label>
+            <input type="tel" class="form-input mt-2 block w-full p-3 border border-gray-300 rounded-md" id="parentno" name="parentno" maxlength="10">
+            <small class="text-gray-500">Max length: 10 digits</small>
+        </div>
+
+        <button type="submit" class="w-full bg-green-800 text-white p-3 rounded-lg hover:bg-green-800 focus:outline-none mt-6">Submit and continue to Parent Registration</button>
+    </form>
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('paswrd');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 17.775a8.965 8.965 0 01-1.875.225c-4.627 0-8.268-2.943-9.542-7 1.274-4.057 4.915-7 9.542-7 4.627 0 8.268 2.943 9.542 7-1.274 4.057-4.915 7-9.542 7zM15.75 9.75A2.25 2.25 0 1112 12a2.25 2.25 0 013.75-2.25z" />
+                `;
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12c0-1.657-1.343-3-3-3s-3 1.343-3 3 1.343 3 3 3 3-1.343 3-3z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.373 5 12 5c4.627 0 8.268 2.943 9.542 7-1.274 4.057-4.915 7-9.542 7-4.627 0-8.268-2.943-9.542-7z" />
+                `;
+            }
+        }
+    </script>
+</div>
+{% endblock %}

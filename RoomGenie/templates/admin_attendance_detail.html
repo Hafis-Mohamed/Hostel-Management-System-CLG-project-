@@ -1,0 +1,99 @@
+{% extends 'admindash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Details - Room {{ attendance.room.room_no }} - {{ attendance.date|date:"M d, Y" }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <header class="flex items-center justify-between mb-8">
+            <a href="{% url 'admin_view_attendance_history' attendance.room.id %}" 
+               class="text-green-600 hover:text-green-800 flex items-center transition-colors duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Attendance History
+            </a>
+            <h1 class="text-3xl font-bold text-center text-green-800">Attendance Details</h1>
+            <div class="w-24"></div>
+        </header>
+
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                <div>
+                    <h2 class="text-2xl font-bold {% if attendance.room.gender == 'Male' %}text-blue-700{% else %}text-pink-700{% endif %}">
+                        Room {{ attendance.room.room_no }} - {{ attendance.date|date:"M d, Y" }}
+                    </h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="px-3 py-1 rounded-full bg-gray-100 text-gray-800 text-sm font-medium">
+                        Total: {{ total_students }}
+                    </div>
+                    <div class="px-3 py-1 rounded-full bg-green-100 text-green-800 text-sm font-medium">
+                        Present: {{ present_count }}
+                    </div>
+                    <div class="px-3 py-1 rounded-full bg-red-100 text-red-800 text-sm font-medium">
+                        Absent: {{ absent_count }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <div class="w-48 bg-gray-200 rounded-full h-3 mb-2">
+                    <div class="bg-green-600 h-3 rounded-full transition-all duration-300" 
+                         style="width: {{ attendance_percentage }}%"></div>
+                </div>
+                <p class="text-sm text-gray-600">
+                    Attendance Rate: <span class="font-medium">{{ attendance_percentage|floatformat:1 }}%</span>
+                </p>
+            </div>
+
+            {% if student_records %}
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        {% for record in student_records %}
+                        <tr class="hover:bg-gray-50 transition-colors duration-150">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                {{ record.student.sname }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                {% if record.is_present %}
+                                <span class="px-2 py-1 rounded-full bg-green-100 text-green-800 text-xs font-medium">
+                                    Present
+                                </span>
+                                {% else %}
+                                <span class="px-2 py-1 rounded-full bg-red-100 text-red-800 text-xs font-medium">
+                                    Absent
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600">
+                                {{ record.remarks|default:"No remarks" }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 rounded">
+                <p class="text-sm">No student attendance records found for this date.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
+{% endblock %}

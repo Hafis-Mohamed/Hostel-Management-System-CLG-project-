@@ -1,0 +1,41 @@
+{% extends 'admindash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 transform translate-y-[250px]">
+        
+        <!-- Send Request Card -->
+        <a href="{% url 'nlist' %}" class="bg-green-600 text-white p-6 rounded-lg shadow-lg hover:bg-green-700 transition duration-300">
+            <div class="flex flex-col items-center">
+                <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold">Student Notices</h2>
+                <p class="text-center mt-2">View & Send Student Notices.</p>
+            </div>
+        </a>
+
+        <!-- Request Status Card -->
+        <a href="{% url 'pnlist' %}" class="bg-green-600 text-white p-6 rounded-lg shadow-lg hover:bg-green-700 transition duration-300">
+            <div class="flex flex-col items-center">
+                <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                </svg>
+                <h2 class="text-2xl font-semibold">Parent Notices</h2>
+                <p class="text-center mt-2">View & Send Parent Notices.</p>
+            </div>
+        </a>
+
+    </div>
+
+</body>
+</html>
+{% endblock %}

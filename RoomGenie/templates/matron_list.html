@@ -1,0 +1,68 @@
+{% extends 'admindash.html' %}
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <!-- Header Section -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold text-green-800">Matron List</h1>
+        <a href="{% url 'add_matron' %}" 
+           class="bg-green-600 hover:bg-green-800 text-white font-bold py-3 px-6 rounded-lg">
+            + Add New Matron
+        </a>
+    </div>
+    
+    {% if matrons %}
+    <div class="bg-white shadow-md rounded-lg overflow-hidden">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Image</th>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Address</th>
+                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for matron in matrons %}
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        {% if matron.face_image %}
+                        <img src="{{ matron.face_image.url }}" alt="{{ matron.matron_name }}" class="h-12 w-12 rounded-full object-cover">
+                        {% else %}
+                        <div class="h-12 w-12 rounded-full bg-gray-200 flex items-center justify-center">
+                            <span class="text-gray-500">N/A</span>
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">{{ matron.matron_name }}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">{{ matron.phone }}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-900">{{ matron.address }}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <a href="{% url 'delete_matron' matron.id %}" 
+                           onclick="return confirm('Are you sure you want to delete this matron?');"
+                           class="bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+        <p class="text-gray-600">No matrons found.</p>
+        <a href="{% url 'add_matron' %}" 
+           class="mt-4 inline-block bg-green-600 hover:bg-green-800 text-white font-bold py-3 px-6 rounded-lg">
+            Add your first matron
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

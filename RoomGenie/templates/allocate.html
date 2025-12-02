@@ -1,0 +1,75 @@
+{% extends "matrondash.html" %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allocate Room</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="font-sans bg-gray-100">
+
+  <div class="max-w-4xl mx-auto mt-8 bg-white p-8 rounded-lg shadow-lg">
+    <h2 class="text-3xl font-semibold text-center text-gray-800 mb-6">Allocate Room</h2>
+
+    <form method="POST" action="{% url 'allocate' %}">
+      {% csrf_token %}
+      <div class="space-y-4">
+        <div>
+          <label for="roomno" class="block text-lg font-medium text-gray-700">Room No</label>
+          <input type="text" id="roomno" name="roomno" value="{{ student.roomno }}" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label for="stname" class="block text-lg font-medium text-gray-700">Select Student</label>
+          <select id="stname" name="stname" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            {% for student in students %}
+              <option value="{{ student.stid }}" id="student-{{ student.stid }}">{{ student.sname }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label for="stcount" class="block text-lg font-medium text-gray-700">Student Count</label>
+          <input type="number" id="stcount" name="stcount" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label for="gender" class="block text-lg font-medium text-gray-700">Gender</label>
+          <select id="gender" name="gender" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="fee" class="block text-lg font-medium text-gray-700">Room Fee</label>
+          <input type="number" id="fee" name="fee" required class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="flex items-center justify-between mt-6">
+          <button type="submit" class="bg-blue-600 text-white py-2 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">Allocate Room</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const selectElement = document.getElementById('stname');
+
+    // When form is submitted, disable selected student in the dropdown
+    document.querySelector('form').addEventListener('submit', function () {
+      const selectedOption = selectElement.options[selectElement.selectedIndex];
+      selectedOption.disabled = true;  // Disable the option to prevent it from being selected again
+      selectedOption.style.color = 'gray';  // Change color of disabled option for visibility
+    });
+  </script>
+
+</body>
+
+</html>
+{% endblock %}

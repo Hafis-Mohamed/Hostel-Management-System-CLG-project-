@@ -1,0 +1,213 @@
+{% extends 'matrondash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Allocate Students to Room {{ room.room_no }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header Section -->
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-green-800">
+                <i class="fas fa-door-open text-green-600 mr-2"></i> Room Allocation
+            </h1>
+            <a href="{% url 'view_rooms' %}" class="bg-gray-200 hover:bg-green-300 text-green-700 py-2 px-4 rounded-md transition duration-300 flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Rooms
+            </a>
+        </div>
+
+        <!-- Room Info Card -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800">Room {{ room.room_no }}</h2>
+                    <div class="mt-2 space-y-1">
+                        <p class="text-gray-600"><span class="font-medium">Gender:</span> <span class="capitalize">{{ room.gender }}</span></p>
+                        <p class="text-gray-600">
+                            <span class="font-medium">Capacity:</span> 
+                            <span class="{% if room.student_count == room.max_capacity %}text-red-500{% elif room.student_count >= room.max_capacity|floatformat:"0"|add:"-1" %}text-orange-500{% else %}text-green-500{% endif %}">
+                                {{ room.student_count }}/{{ room.max_capacity }}
+                            </span>
+                        </p>
+                        <p class="text-gray-600"><span class="font-medium">Room Fees:</span> {{ room.fees }}</p>
+                    </div>
+                </div>
+                <div class="bg-gray-100 px-4 py-2 rounded-md">
+                    <span class="font-medium text-gray-700">Status:</span>
+                    {% if room.status %}
+                        <span class="text-green-600 font-medium">Occupied</span>
+                    {% else %}
+                        <span class="text-red-600 font-medium">Vacant</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Section -->
+        {% if messages %}
+            <div class="mb-6">
+                {% for message in messages %}
+                    <div class="p-4 rounded-md {% if message.tags == 'success' %}bg-green-100 text-green-700 border border-green-200{% else %}bg-red-100 text-red-700 border border-red-200{% endif %}">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                {% if message.tags == 'success' %}
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                {% else %}
+                                    <i class="fas fa-exclamation-circle text-red-500"></i>
+                                {% endif %}
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm font-medium">{{ message }}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Student Allocation Form -->
+        {% if room.student_count < room.max_capacity %}
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h3 class="text-lg font-semibold text-green-800 mb-4">Add Student to Room</h3>
+                <form method="POST" class="space-y-4">
+                    {% csrf_token %}
+                    <div>
+                        <label for="student" class="block text-sm font-medium text-gray-700 mb-1">Select Student:</label>
+                        <select name="student" id="student" required class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">-- Select a Student ({{ available_students.count }} available) --</option>
+                            {% for student in available_students %}
+                                {% with parents=student.parentregister_set.all %}
+                                    <option value="{{ student.id }}">
+                                        {{ student.sname }} (ID: {{ student.stid }})
+                                        {% if parents %}
+                                            - Parent(s): {% for parent in parents %}{{ parent.pname }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                                        {% else %}
+                                            - No registered parent
+                                        {% endif %}
+                                    </option>
+                                {% endwith %}
+                            {% empty %}
+                                <option value="" disabled>No unallocated students of {{ room.gender }} gender available</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full md:w-auto bg-green-600 hover:bg-green-800 text-white font-medium py-2 px-6 rounded-md transition duration-300">
+                        <i class="fas fa-user-plus mr-2"></i> Allocate Student
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <div class="bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-md mb-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fas fa-exclamation-triangle text-red-500"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="font-medium">Room is at full capacity!</p>
+                        <p class="text-sm">Cannot allocate more students to this room.</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Current Allocations Table -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-green-800">
+                    <i class="fas fa-users text-green-600 mr-2"></i> Current Allocations
+                </h3>
+            </div>
+            
+            {% if allocated_students %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student Name</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student ID</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Department</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Parent Name</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Parent Contact</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            {% for student in allocated_students %}
+                                {% with parents=student.parentregister_set.all %}
+                                    <tr class="hover:bg-gray-50">
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="flex items-center">
+                                                <div class="ml-4">
+                                                    <div class="text-sm font-medium text-gray-900">{{ student.sname }}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-500">{{ student.stid }}</div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-500">{{ student.dpt|default:"N/A" }}</div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-500">
+                                                {% for parent in parents %}
+                                                    {{ parent.pname }}{% if not forloop.last %}, {% endif %}
+                                                {% empty %}
+                                                    N/A
+                                                {% endfor %}
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <div class="text-sm text-gray-500">
+                                                {% for parent in parents %}
+                                                    {{ parent.phno }}{% if not forloop.last %}, {% endif %}
+                                                {% empty %}
+                                                    N/A
+                                                {% endfor %}
+                                            </div>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                            <a href="{% url 'deallocate_student' room.id student.id %}" 
+                                               onclick="return confirm('Are you sure you want to remove {{ student.sname }} from this room?')"
+                                               class="text-red-600 hover:text-red-900 flex items-center">
+                                               <i class="fas fa-user-minus mr-1"></i> Remove
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endwith %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="px-6 py-4">
+                    <div class="flex items-center justify-center py-8 text-gray-500">
+                        <i class="far fa-user-circle text-4xl mr-3"></i>
+                        <p class="text-lg">No students allocated to this room yet.</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+
+    <script>
+        function toggleHelpModal() {
+            const modal = document.getElementById('helpModal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
+{% endblock %}

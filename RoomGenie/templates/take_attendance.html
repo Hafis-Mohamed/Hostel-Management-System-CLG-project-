@@ -1,0 +1,105 @@
+{% extends 'matrondash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Attendance - Room {{ room.room_no }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <a href="{% url 'room_list_for_attendance' %}" class="text-green-600 hover:text-green-800 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Rooms
+            </a>
+            <h1 class="text-3xl font-bold text-center text-green-800">Take Attendance</h1>
+            <div></div> <!-- Empty div for flex alignment -->
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                <div>
+                    <h2 class="text-2xl font-bold {% if room.gender == 'Male' %}text-blue-700{% else %}text-pink-700{% endif %}">
+                        Room {{ room.room_no }}
+                    </h2>
+                    <p class="text-gray-600">{{ date|date:"l, F j, Y" }}</p>
+                </div>
+                
+                <div class="flex items-center {% if room.gender == 'Male' %}bg-blue-100 text-blue-800{% else %}bg-pink-100 text-pink-800{% endif %} px-3 py-1 rounded-full">
+                    <span class="font-medium">{{ room.student_count }}/{{ room.max_capacity }}</span>
+                </div>
+            </div>
+            
+            {% if students %}
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="mb-4">
+                    <div class="flex items-center justify-between py-2 px-4 bg-gray-100 rounded-t-lg font-medium">
+                        <div class="w-1/3">Student Name</div>
+                        <div class="w-1/3 text-center">Attendance</div>
+                        <div class="w-1/3 text-center">Remarks</div>
+                    </div>
+                    
+                    <div class="divide-y divide-gray-200">
+                        {% for student in students %}
+                        <div class="flex items-center justify-between py-4 px-4 {% cycle 'bg-white' 'bg-gray-50' %}">
+                            <div class="w-1/3">
+                                <p class="font-medium">{{ student.sname }}</p>
+                            </div>
+                            
+                            <div class="w-1/3 flex justify-center space-x-6">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio h-5 w-5 text-green-600" name="attendance_{{ student.id }}" value="present" {% if student.is_present %}checked{% endif %}>
+                                    <span class="ml-2 text-green-600 font-medium">Present</span>
+                                </label>
+                                
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio h-5 w-5 text-red-600" name="attendance_{{ student.id }}" value="absent" {% if not student.is_present %}checked{% endif %}>
+                                    <span class="ml-2 text-red-600 font-medium">Absent</span>
+                                </label>
+                            </div>
+                            
+                            <div class="w-1/3 flex justify-center">
+                                <input type="text" name="remarks_{{ student.id }}" class="border border-gray-300 rounded-md px-3 py-1 w-full" placeholder="Remarks" value="{{ student.remarks }}">
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center mt-8">
+                    <button type="button" id="mark-all-present" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors">
+                        Mark All Present
+                    </button>
+                    
+                    <button type="submit" class="px-6 py-2 {% if room.gender == 'Male' %}bg-green-600 hover:bg-green-700{% else %}bg-green-600 hover:bg-green-700{% endif %} text-white rounded-md transition-colors font-medium">
+                        Save Attendance
+                    </button>
+                </div>
+            </form>
+            {% else %}
+            <div class="p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800">
+                <p>No students are assigned to this room yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        // JavaScript to handle "Mark All Present" button
+        document.getElementById('mark-all-present').addEventListener('click', function() {
+            const presentRadios = document.querySelectorAll('input[value="present"]');
+            presentRadios.forEach(radio => {
+                radio.checked = true;
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

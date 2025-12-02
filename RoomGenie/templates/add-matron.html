@@ -1,0 +1,43 @@
+{% extends 'admindash.html' %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-md mt-10">
+    <h2 class="text-2xl font-bold mb-6 text-gray-700">Add Matron</h2>
+
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- Matron Name -->
+        <div>
+            <label for="matron_name" class="block text-gray-600 mb-1">Matron Name</label>
+            <input type="text" name="matron_name" id="matron_name"
+                   class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+                   placeholder="Enter matron name" required>
+        </div>
+
+        <!-- Phone -->
+        <div>
+            <label for="phone" class="block text-gray-600 mb-1">Phone</label>
+            <input type="text" name="phone" id="phone"
+                   class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+                   placeholder="Enter phone number" required>
+        </div>
+
+        <!-- Address -->
+        <div>
+            <label for="address" class="block text-gray-600 mb-1">Address</label>
+            <textarea name="address" id="address" rows="3"
+                      class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+                      placeholder="Enter address" required></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div>
+            <button type="submit" 
+                    class="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition">
+                Submit
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

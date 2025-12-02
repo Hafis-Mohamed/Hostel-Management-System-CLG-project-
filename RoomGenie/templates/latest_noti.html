@@ -1,0 +1,28 @@
+{% extends "studentdash.html" %}
+
+{% block content %}
+<div class="flex items-center justify-center min-h-screen p-6 ">
+    <div class="max-w-md w-full bg-white p-6 rounded-lg shadow-lg transform translate-x-[500px]">
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-4">Notice</h2>
+
+        {% if latest_entry %}
+            <div class="p-4 bg-green-100 border-l-4 border-green-500 text-green-800 rounded-md">
+                <p class="text-lg font-semibold">{{ latest_entry.message }}</p>
+                <p class="text-sm text-gray-600 mt-2">Created at: {{ latest_entry.created_at }}</p>
+            </div>
+        {% else %}
+            <div class="p-4 bg-red-100 border-l-4 border-red-500 text-red-800 rounded-md text-center">
+                <p>No notifications available.</p>
+            </div>
+        {% endif %}
+
+        <!-- Show All Notifications Button -->
+        <div class="mt-6 text-center">
+            <a href="/all_notifications/" class="bg-green-700 text-white py-2 px-4 rounded-lg hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-500">
+                Show All Notifications
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

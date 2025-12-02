@@ -1,0 +1,103 @@
+{% extends "matrondash.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Student Feedback</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md mt-10">
+        <h1 class="text-3xl font-semibold text-center text-green-800">Student Feedback</h1>
+
+        <!-- Table to display the feedbacks -->
+        <table class="min-w-full mt-8 table-auto">
+            <thead>
+                <tr class="bg-gray-200 text-gray-700">
+                    <th class="px-6 py-3 text-left">Student Name</th>
+                    <th class="px-6 py-3 text-left">Feedback</th>
+                    <th class="px-6 py-3 text-left">Rating</th>
+                    <th class="px-6 py-3 text-left">Date</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+                <!-- Loop through each feedback entry and display its values -->
+                {% for feedback in feeds %}
+                    <tr class="border-b hover:bg-gray-100">
+                        <td class="px-6 py-4">{{ feedback.student.sname }}</td>
+                        <td class="px-6 py-4">{{ feedback.feedback }}</td>
+                        <td class="px-6 py-4">
+                            {% if feedback.rating == 1 %}
+                                1 - Poor
+                            {% elif feedback.rating == 2 %}
+                                2 - Fair
+                            {% elif feedback.rating == 3 %}
+                                3 - Good
+                            {% elif feedback.rating == 4 %}
+                                4 - Very Good
+                            {% elif feedback.rating == 5 %}
+                                5 - Excellent
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4">{{ feedback.feedback_date }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">No feedback available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md mt-10">
+        <h1 class="text-3xl font-semibold text-center text-green-800">Parent Feedback</h1>
+
+        <!-- Table to display the feedbacks -->
+        <table class="min-w-full mt-8 table-auto">
+            <thead>
+                <tr class="bg-gray-200 text-gray-700">
+                    <th class="px-6 py-3 text-left">Parent</th>
+                    <th class="px-6 py-3 text-left">Student</th>
+                    <th class="px-6 py-3 text-left">Feedback</th>
+                    <th class="px-6 py-3 text-left">Rating</th>
+                    <th class="px-6 py-3 text-left">Date</th>
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+                <!-- Loop through each feedback entry and display its values -->
+                {% for feedback in feeds1 %}
+                    <tr class="border-b hover:bg-gray-100">
+                        <td class="px-6 py-4">{{ feedback.parent.pname }}</td>
+                        <td class="px-6 py-4">{{ feedback.parent.svname.sname }}</td>
+                        <td class="px-6 py-4">{{ feedback.feedback }}</td>
+                        <td class="px-6 py-4">
+                            {% if feedback.rating == 1 %}
+                                1 - Poor
+                            {% elif feedback.rating == 2 %}
+                                2 - Fair
+                            {% elif feedback.rating == 3 %}
+                                3 - Good
+                            {% elif feedback.rating == 4 %}
+                                4 - Very Good
+                            {% elif feedback.rating == 5 %}
+                                5 - Excellent
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4">{{ feedback.feedback_date }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-4 text-center text-gray-500">No feedback available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
+{% endblock %}

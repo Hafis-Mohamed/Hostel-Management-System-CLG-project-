@@ -1,0 +1,56 @@
+{% extends "admindash.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Details List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md mt-10">
+        <h1 class="text-3xl font-semibold text-center text-green-800">Mess Details List</h1>
+
+        <!-- Table to display mess details -->
+        <table class="min-w-full mt-8 table-auto">
+            <thead>
+                <tr class="bg-gray-200 text-gray-700">
+                    <th class="px-6 py-3 text-left">Weekday</th>
+                    <th class="px-6 py-3 text-left">Breakfast</th>
+                    <th class="px-6 py-3 text-left">Lunch</th>
+                    <th class="px-6 py-3 text-left">Snack</th>
+                    <th class="px-6 py-3 text-left">Dinner</th>
+                    <th class="px-6 py-3 text-left">Actions</th> <!-- Added Actions Column -->
+                </tr>
+            </thead>
+            <tbody class="text-gray-700">
+                <!-- Loop through each mess entry and display its values -->
+                {% for item in mess1 %}
+                    <tr class="border-b hover:bg-gray-100">
+                        <td class="px-6 py-4">{{ item.weekday }}</td>
+                        <td class="px-6 py-4">{{ item.breakfast }}</td>
+                        <td class="px-6 py-4">{{ item.lunch }}</td>
+                        <td class="px-6 py-4">{{ item.snack }}</td>
+                        <td class="px-6 py-4">{{ item.dinner }}</td>
+
+                        <!-- Action Column with Edit Button -->
+                        <td class="px-6 py-4 text-center">
+                            <a href="{% url 'mess_edit' item.id %}" class="px-4 py-2 bg-green-800 text-white font-semibold rounded-md hover:bg-green-800">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-4 text-center text-gray-500">No mess details available.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
+{% endblock %}

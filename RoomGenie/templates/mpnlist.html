@@ -1,0 +1,74 @@
+{% extends "matrondash.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .notification-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .notification-card-header {
+            background-color: #f7fafc;
+            padding: 10px;
+            border-radius: 8px 8px 0 0;
+            font-weight: bold;
+        }
+
+        .notification-card-body {
+            padding: 20px;
+        }
+
+        .notification-card-footer {
+            padding: 10px;
+            text-align: right;
+            font-size: 0.875rem;
+            color: #718096;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-gray-100">
+
+    <div class="min-h-screen bg-gray-100 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-semibold text-center text-gray-800 mb-8">Notification List</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                {% for notification in p %}
+                    <div class="notification-card">
+                        <div class="notification-card-header">
+                            <span class="text-xl text-gray-800">Notification</span>
+                        </div>
+
+                        <div class="notification-card-body">
+                            <p class="text-gray-600">{{ notification.message }}</p>
+                        </div>
+
+                        <div class="notification-card-footer">
+                            <p class="text-sm text-gray-500">{{ notification.created_at|date:"F j, Y, g:i a" }}</p>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="text-center col-span-3">
+                        <p class="text-gray-500">No notifications available.</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="mt-6 text-center">
+            <a href="/mpnotifications/" class="bg-green-700 text-white px-6 py-3 rounded-md text-lg hover:bg-green-800">Create New Notification</a>
+          </div>
+    </div>
+
+</body>
+
+</html>
+{% endblock %}

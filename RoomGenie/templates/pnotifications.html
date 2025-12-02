@@ -1,0 +1,43 @@
+{% extends "admindash.html" %}
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full bg-white p-8 rounded-lg shadow-lg">
+        <h2 class="text-3xl font-semibold text-center text-gray-800 mb-6">Create Notification</h2>
+
+        <form method="POST" action="{% url 'pnotifications' %}">
+            {% csrf_token %}
+            
+            <!-- Notification Message -->
+            <div class="mb-4">
+                <label for="message" class="block text-lg font-medium text-gray-700">Notification Message:</label>
+                <textarea id="message" name="message" rows="4" required 
+                    class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm 
+                    focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" 
+                    placeholder="Enter the message here"></textarea>
+            </div>
+        
+            <!-- Submit Button -->
+            <div class="flex items-center justify-between mt-6">
+                <button type="submit" class="bg-green-700 text-white py-2 px-6 rounded-lg hover:bg-green-800 
+                focus:outline-none focus:ring-2 focus:ring-green-700">Send Notification</button>
+            </div>
+        </form>
+        
+        <!-- Success/Failure Messages -->
+        {% if messages %}
+            <div class="mt-6 space-y-2">
+                {% for message in messages %}
+                    <div class="p-4 rounded-lg font-semibold 
+                        {% if message.tags == 'success' %} bg-green-100 border-l-4 border-green-500 text-green-800
+                        {% elif message.tags == 'error' %} bg-red-100 border-l-4 border-red-500 text-red-800 
+                        {% endif %}">
+                        <strong>{{ message }}</strong>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

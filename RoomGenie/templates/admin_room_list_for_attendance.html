@@ -1,0 +1,139 @@
+{% extends 'admindash.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Attendance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-center mb-8 text-green-800">Room Attendance Management</h1>
+        
+        {% if messages %}
+            <div class="mb-6">
+                {% for message in messages %}
+                    <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-4 rounded">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        <!-- Male Rooms Section -->
+        <div class="mb-10">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-blue-800">Male Rooms</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for room in rooms %}
+                {% if room.gender == 'Male' %}
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+                    <div class="bg-blue-200 text-black p-4 flex justify-between items-center">
+                        <h3 class="text-xl font-bold">Room {{ room.room_no }}</h3>
+                        <span class="px-2 py-1 bg-white text-blue-600 rounded-full text-sm font-bold">
+                            {{ room.student_count }}/{{ room.max_capacity }}
+                        </span>
+                    </div>
+                    
+                    <div class="p-4">
+                        <div class="mb-4">
+                            <p class="text-sm text-gray-500 mb-1">Gender</p>
+                            <p class="font-medium">{{ room.gender }}</p>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-6">
+                            <a href="{% url 'admin_view_attendance_history' room.id %}" class="inline-flex items-center px-4 py-2 bg-green-700 text-white rounded-md hover:bg-green-800 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                                View Attendance
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            
+            {% if not rooms|dictsortreversed:"gender"|first %}
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mt-4">
+                <div class="flex">
+                    <div class="ml-3">
+                        <p class="text-blue-700">
+                            No male rooms are currently available.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Female Rooms Section -->
+        <div>
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-pink-600 flex items-center justify-center mr-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-pink-800">Female Rooms</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for room in rooms %}
+                {% if room.gender == 'Female' %}
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+                    <div class="bg-pink-200 text-black p-4 flex justify-between items-center">
+                        <h3 class="text-xl font-bold">Room {{ room.room_no }}</h3>
+                        <span class="px-2 py-1 bg-white text-pink-600 rounded-full text-sm font-bold">
+                            {{ room.student_count }}/{{ room.max_capacity }}
+                        </span>
+                    </div>
+                    
+                    <div class="p-4">
+                        <div class="mb-4">
+                            <p class="text-sm text-gray-500 mb-1">Gender</p>
+                            <p class="font-medium">{{ room.gender }}</p>
+                        </div>
+                        
+                        <div class="flex items-center justify-between mt-6">
+                            <a href="{% url 'admin_view_attendance_history' room.id %}" class="inline-flex items-center px-4 py-2 bg-green-700 text-white rounded-md hover:bg-green-800 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                                View Attendance
+                            </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            
+            {% if not rooms|dictsort:"gender"|first %}
+            <div class="bg-pink-50 border-l-4 border-pink-400 p-4 mt-4">
+                <div class="flex">
+                    <div class="ml-3">
+                        <p class="text-pink-700">
+                            No female rooms are currently available.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

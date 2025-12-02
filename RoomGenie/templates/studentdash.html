@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'img/student.png' %}">
+</head>
+<body class="bg-gray-50">
+
+    <!-- Main Dashboard Container -->
+    <div class="flex min-h-screen relative">
+
+        <!-- Sidebar -->
+        <div class="bg-green-700 text-white w-64 p-5">
+            <h2 class="text-2xl font-semibold text-center mb-8">Student <br> Dashboard</h2>
+            <ul class="space-y-4">
+                <li>
+                    <a href="/studentdash/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300">
+                        <i class='bx bx-home'></i>&nbsp;<b>Home</b>
+                    </a>
+                </li>
+                <li>
+                    <a href="/studentprofile/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300">
+                        <i class='bx bx-user-circle'></i>&nbsp;<b> My Profile</b>
+                    </a>
+                </li>
+                <li>
+                    <a href="/view_allocated_room/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300">
+                        <i class='bx bx-hotel'></i>&nbsp; <b>Room Info</b>
+                    </a>
+                </li>
+                <li class="mb-4">
+                    <a href="/messlist_view/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300">
+                    <i class='bx bx-bowl-rice'></i>&nbsp;<b> Mess</b></a>
+                </li>
+                <li>
+                    <a href="/view_latest_noti/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300">
+                    <i class='bx bx-bell'></i>&nbsp; <b> Notices</b>
+                    </a>
+                </li>
+                <li>
+                <a href="/submit_feedback/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300">
+                <i class='bx bx-message-dots'></i>&nbsp;<b> Feedback</b>
+                </a>
+                </li>
+                <li>
+                    <a href="/application_status/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300">
+                        <i class='bx bx-calendar'></i>&nbsp;<b> Leave Application</b>
+                    </a>
+                </li>
+                <li>
+                    <a href="/userlogout/" class="text-white hover:bg-green-800 py-2 px-4 rounded-md block scale-110 transform transition duration-300" onclick="alert('Logout Successfull')">
+                        <i class='bx bx-log-in-circle'></i>&nbsp;<b> Logout</b>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        {% block content %}
+        <div class="flex-1 p-6">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-6">
+                <h1 class="text-4xl font-semibold text-gray-900">Welcome, {{ name }} !</h1>
+                <div class="flex items-start ml-auto mb-8">
+                    <img src="{{ image.url }}" alt="Student Image" class="w-12 h-12 rounded-full mr-6">
+                    <div>
+                        <h6 class="text-3xl font-semibold text-green-800">{{ name }}</h6>
+                        <p class="text-gray-500">Department: {{ department }}</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Dashboard Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Profile Card -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                    <h3 class="text-xl font-semibold text-green-600 mb-4">My Profile</h3>
+                    <p class="text-gray-800">View and edit your personal details and contact information.</p>
+                    <a href="/studentprofile/" class="text-green-600 hover:underline mt-4 block">View Profile</a>
+                </div>
+
+                <!-- Room Info Card -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                    <h3 class="text-xl font-semibold text-green-600 mb-4">Room Info</h3>
+                    <p class="text-gray-800">Check your room details, assignments, and roommate information.</p>
+                    <a href="/view_allocated_room/" class="text-green-600 hover:underline mt-4 block">View Room Info</a>
+                </div>
+
+                <!-- Notices Card -->
+                <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                    <h3 class="text-xl font-semibold text-green-600 mb-4">Notices</h3>
+                    <p class="text-gray-800">Stay updated with the latest hostel notices and announcements.</p>
+                    <a href="/view_latest_noti/" class="text-green-600 hover:underline mt-4 block">View Notices</a>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+
+    <!-- Copyright Text at the Bottom Right -->
+    <div class="fixed bottom-0 right-0 p-4 text-xs font-semibold text-gray-800">
+        &copy; 2025 Asmabees. All rights reserved.
+    </div>
+
+
+</body>
+</html>

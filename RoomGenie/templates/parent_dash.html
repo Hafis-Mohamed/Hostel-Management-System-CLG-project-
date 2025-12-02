@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'img/parent.png' %}">
+
+</head>
+<body class="font-sans bg-gray-100">
+
+  <!-- Main container -->
+  <div class="flex">
+
+    <!-- Sidebar -->
+    <div class="w-64 h-screen bg-green-700 text-white shadow-md">
+      <div class="flex items-center justify-center py-8">
+        <h1 class="text-2xl font-semibold -ml-6">Parent <br>Dashboard</h1>
+      </div>
+
+      <div class="space-y-4 px-6">
+        <a href="/parent_dash/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300"><i class='bx bx-home'></i>&nbsp;<b>Home</b></a>
+        <a href="/parentprofile/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300"><i class='bx bx-user-circle'></i>&nbsp;<b> Student Profile</b>
+        <a href="/allocated_rooms/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300"><i class='bx bx-hotel'></i>&nbsp; <b>Room Info</b></a>
+        <a href="/view_latest_pnoti/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300"><i class='bx bx-bell'></i>&nbsp; <b> Notices</b></a>
+        <a href="/parent_feedback/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300"><i class='bx bx-message-dots'></i>&nbsp;<b> Feedback</b></a>
+        <!-- <a href="/billpayment/{{student.stid}}/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300"><i class='bx bx-money'></i>&nbsp; <b>Bill Payments</b></a> -->
+        <a href="/requests/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300"><i class='bx bx-user-plus'></i>&nbsp;<b>Visitor Request</b></a>
+        <a href="/userlogout/" class="hover:bg-green-800 p-2 rounded block scale-110 transform transition duration-300" onclick="alert('Logout Successfull')"><i class='bx bx-log-in-circle'></i>&nbsp;<b> Logout</b></a>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="flex-1 p-6">
+    {% block content %}
+      <div class="text-2xl font-semibold text-gray-800">Welcome</div><br><br>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Profile Card -->
+        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+            <h3 class="text-xl font-semibold text-green-600 mb-4">Student Profile</h3>
+            <p class="text-gray-800">View your student details and contact information.</p>
+            <a href="/parentprofile/" class="text-green-600 hover:underline mt-4 block">View Student Profile</a>
+        </div>
+
+        <!-- Room Info Card -->
+        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+            <h3 class="text-xl font-semibold text-green-600 mb-4">Room Info</h3>
+            <p class="text-gray-800">Check your student's room details, fees, and roommate information.</p>
+            <a href="/allocated_rooms/" class="text-green-600 hover:underline mt-4 block">View Room Info</a>
+        </div>
+
+        <!-- Notices Card -->
+        <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+            <h3 class="text-xl font-semibold text-green-600 mb-4">Notices</h3>
+            <p class="text-gray-800">Stay updated with the latest hostel notices and announcements.</p>
+            <a href="/view_latest_pnoti/" class="text-green-600 hover:underline mt-4 block">View Notices</a>
+        </div>
+    </div>
+    </div>
+    {% endblock %}
+  </div>
+
+</body>
+</html>
